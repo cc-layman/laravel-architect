@@ -1,0 +1,59 @@
+<?php
+
+namespace {{namespace}};
+
+use {{rootControllerNamespace}}\Controller;
+use {{repositoryNamespace}};
+use Spatie\RouteAttributes\Attributes\Defaults;
+use Spatie\RouteAttributes\Attributes\Post;
+use Spatie\RouteAttributes\Attributes\Prefix;
+
+#[Prefix('{{module_snake}}')]
+class {{class}} extends Controller
+{
+    public function __construct(private readonly {{repositoryClass}} $repository)
+    {
+    }
+
+    #[Post('list', 'backend.{{module_snake}}.list')]
+    #[Defaults('description', '')]
+    public function list()
+    {
+    }
+
+    #[Post('create', 'backend.{{module_snake}}.create')]
+    #[Defaults('description', '')]
+    public function create()
+    {
+    }
+
+    #[Post('store', 'backend.{{module_snake}}.store')]
+    #[Defaults('description', '')]
+    public function store()
+    {
+    }
+
+    #[Post('edit', 'backend.{{module_snake}}.edit')]
+    #[Defaults('description', '')]
+    public function edit()
+    {
+    }
+
+    #[Post('update', 'backend.{{module_snake}}.update')]
+    #[Defaults('description', '')]
+    public function update()
+    {
+    }
+
+    #[Post('detail', 'backend.{{module_snake}}.detail')]
+    #[Defaults('description', '')]
+    public function detail()
+    {
+    }
+
+    #[Post('destroy', 'backend.{{module_snake}}.destroy')]
+    #[Defaults('description', '')]
+    public function destroy()
+    {
+    }
+}

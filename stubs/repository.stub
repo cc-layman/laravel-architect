@@ -1,0 +1,40 @@
+<?php
+
+namespace {{namespace}};
+
+use {{modelNamespace}};
+
+class {{class}}
+{
+    public function __construct(private readonly {{modelClass}} ${{modelVariable}})
+    {
+    }
+
+    public function list()
+    {
+    }
+
+    public function create()
+    {
+    }
+
+    public function store()
+    {
+    }
+
+    public function edit()
+    {
+    }
+
+    public function update()
+    {
+    }
+
+    public function detail()
+    {
+    }
+
+    public function destroy()
+    {
+    }
+}
