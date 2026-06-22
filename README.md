@@ -69,6 +69,10 @@ Use `{{modulePath}}` in `config/architect.php` paths if nested module names shou
     'model' => 'App\Models',
 ],
 
+'route_attributes' => [
+    'enabled' => true,
+],
+
 'template' => [
     'files' => [
         'controller' => [
@@ -83,3 +87,5 @@ Use `{{modulePath}}` in `config/architect.php` paths if nested module names shou
 Supported placeholders include `{{module}}`, `{{module_snake}}`, `{{module_kebab}}`, `{{module_camel}}`, `{{module_plural}}`, `{{module_plural_snake}}`, `{{table}}`, and `{{variable}}`.
 
 The default controller stub adds `#[Prefix('{{module_snake}}')]`, uses `#[Post(...)]` for every action, and sets `#[Defaults('description', '')]`.
+Set `route_attributes.enabled` to `false` if controllers should be generated without `spatie/laravel-route-attributes` imports and PHP attributes.
+If you have already published the package stubs, re-publish them or update your `controller.stub` to use the route attribute placeholders from the package stub.

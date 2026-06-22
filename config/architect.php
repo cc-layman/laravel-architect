@@ -15,9 +15,9 @@ return [
 
     'namespace' => [
         'controller' => 'App\Http\Controllers',
-        'request' => 'App\Http\Requests',
+        'request'    => 'App\Http\Requests',
         'repository' => 'App\Repositories',
-        'model' => 'App\Models',
+        'model'      => 'App\Models',
     ],
 
     /*
@@ -32,6 +32,20 @@ return [
 
     'publishes' => [
         'stubs' => 'artisan-generator-stubs',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Route attributes
+    |--------------------------------------------------------------------------
+    |
+    | When enabled, generated controllers include Spatie route attributes for
+    | prefixes and actions. Disable this if routes are registered elsewhere.
+    |
+    */
+
+    'route_attributes' => [
+        'enabled' => true,
     ],
 
     /*

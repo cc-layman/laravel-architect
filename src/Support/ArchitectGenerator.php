@@ -8,9 +8,7 @@ use RuntimeException;
 
 readonly class ArchitectGenerator
 {
-    public function __construct(private Filesystem $files)
-    {
-    }
+    public function __construct(private Filesystem $files) {}
 
     /**
      * @param  array<int, string>  $only
@@ -172,7 +170,53 @@ readonly class ArchitectGenerator
             'updateRequestClass' => (string) ($updateRequest['class'] ?? $baseContext['module'].'UpdateRequest'),
             'updateRequestNamespace' => (string) ($updateRequest['qualifiedClass'] ?? config('architect.namespace.request').'\\'.$baseContext['module'].'UpdateRequest'),
             'rootControllerNamespace' => $appNamespace.'\\Http\\Controllers',
+        ], $this->routeAttributeContext($baseContext));
+    }
+
+    /**
+     * @param  array<string, string>  $baseContext
+     * @return array<string, string>
+     */
+    private function routeAttributeContext(array $baseContext): array
+    {
+        $actions = ['list', 'create', 'store', 'edit', 'update', 'detail', 'destroy'];
+        $context = [
+            'routeAttributeImports' => '',
+            'routeAttributePrefix' => '',
+        ];
+
+        foreach ($actions as $action) {
+            $context['routeAttribute'.Str::studly($action)] = '';
+        }
+
+        if (! (bool) config('architect.route_attributes.enabled', true)) {
+            return $context;
+        }
+
+        $moduleSnake = $baseContext['module_snake'];
+        $context['routeAttributeImports'] = "\n".implode("\n", [
+            'use Spatie\\RouteAttributes\\Attributes\\Defaults;',
+            'use Spatie\\RouteAttributes\\Attributes\\Post;',
+            'use Spatie\\RouteAttributes\\Attributes\\Prefix;',
         ]);
+        $context['routeAttributePrefix'] = "#[Prefix('{$moduleSnake}')]\n";
+
+        foreach ($actions as $action) {
+            $context['routeAttribute'.Str::studly($action)] = $this->routeAttributeAction(
+                $action,
+                "backend.{$moduleSnake}.{$action}"
+            );
+        }
+
+        return $context;
+    }
+
+    private function routeAttributeAction(string $uri, string $name): string
+    {
+        return "    #[Post('{$uri}', '{$name}')]"
+            ."\n"
+            ."    #[Defaults('description', '')]"
+            ."\n";
     }
 
     /**

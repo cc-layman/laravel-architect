@@ -24,9 +24,9 @@ class ArchitectMakeCommand extends Command
     {
         try {
             $results = $this->generator->generate(
-                (string) $this->argument('module'),
+                (string)$this->argument('module'),
                 $this->onlyTypes(),
-                (bool) $this->option('force')
+                (bool)$this->option('force')
             );
         } catch (RuntimeException $exception) {
             $this->error($exception->getMessage());
@@ -37,7 +37,7 @@ class ArchitectMakeCommand extends Command
         foreach ($results as $result) {
             $this->line(sprintf(
                 '<info>%s</info> %s',
-                strtoupper((string) $result['status']),
+                strtoupper((string)$result['status']),
                 $result['relativePath']
             ));
         }
@@ -52,8 +52,8 @@ class ArchitectMakeCommand extends Command
     {
         $types = [];
 
-        foreach ((array) $this->option('only') as $value) {
-            foreach (explode(',', (string) $value) as $type) {
+        foreach ((array)$this->option('only') as $value) {
+            foreach (explode(',', (string)$value) as $type) {
                 $type = strtolower(trim($type));
 
                 if ($type !== '') {
