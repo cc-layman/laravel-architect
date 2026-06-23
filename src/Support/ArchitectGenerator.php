@@ -179,7 +179,7 @@ readonly class ArchitectGenerator
      */
     private function routeAttributeContext(array $baseContext): array
     {
-        $actions = ['list', 'create', 'store', 'edit', 'update', 'detail', 'destroy'];
+        $actions = ['list', 'create', 'store', 'edit', 'update', 'detail', 'delete'];
         $context = [
             'routeAttributeImports' => '',
             'routeAttributePrefix' => '',

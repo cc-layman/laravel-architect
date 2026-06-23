@@ -35,7 +35,7 @@ use {{repositoryNamespace}};{{routeAttributeImports}}
     {
     }
 
-{{routeAttributeDestroy}}    public function destroy()
+{{routeAttributeDelete}}    public function delete()
     {
     }
 }
